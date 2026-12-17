@@ -8,6 +8,22 @@ placeholder
 placeholder
 ```
 
+## Run in VS Code
+
+1. Open the `bbcs-datathon-2026` folder in VS Code (File > Open Folder).
+2. Open a terminal (Ctrl+Shift+`) and create a virtual environment:
+   ```
+   python -m venv .venv
+   .venv\Scripts\activate        # Windows
+   source .venv/bin/activate     # macOS / Linux
+   ```
+3. Install dependencies and start the app:
+   ```
+   pip install -r requirements.txt
+   streamlit run app.py
+   ```
+4. It opens at http://localhost:8501. Edit `app.py`, save, and click "Rerun" in the browser.
+
 ## Data Sources and Licensing
 
 All datasets are sourced from Singapore's open data portal (`data.gov.sg`) and are used under the [Singapore Open Data Licence](https://data.gov.sg/open-data-licence), which allows free personal and commercial use subject to the licence terms.
