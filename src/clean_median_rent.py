@@ -1,8 +1,10 @@
 import pandas as pd
 
 RAW_PATH = "datasets/raw/MedianRentByTownAndFlatType.csv"
+
 START_QUARTER = "2021-Q1" 
 
+# error thresholds
 LOW = 0.4
 HIGH = 2.0
 
@@ -39,13 +41,18 @@ def clean_median_rent(path=RAW_PATH):
     df["is_core"] = (df["rent_status"] == "published") & ~(df["flag_low_rent"] | df["flag_high_rent"] | df["flag_thin_type"])
     return df
 
-
 if __name__ == "__main__":
     df = clean_median_rent()
-    df.to_csv("datasets/processed/median_rent_approvals_clean.csv", index = False)
-    print("rows:", len(df))
-    print("quarters:", df["quarter"].min(), "to", df["quarter"].max())
-    print(df["rent_status"].value_counts())
-    print(df[["flag_low_rent", "flag_high_rent", "flag_thin_type", "is_core"]].sum())
-    print("flat types:", sorted(df["flat_type_short"].unique()))
-    print("towns:", df["town"].nunique())
+    df.to_csv("datasets/processed/median_rent_approvals_clean.csv", index=False)
+
+    print(f"rows: {len(df)}")
+    print(f"quarters: {df["quarter"].min()} to {df["quarter"].max()}\n")
+
+    print(df["rent_status"].value_counts(), "\n")
+    
+    print(df[["flag_low_rent", "flag_high_rent", "flag_thin_type", "is_core"]].sum(), "\n")
+    
+    print(f"flat types: {sorted(df["flat_type_short"].unique())}")
+    print(f"towns: {df["town"].nunique()}\n")
+    
+    print(f"suspect row: {df[df["flag_low_rent"]]}")
