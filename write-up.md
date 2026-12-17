@@ -1,3 +1,0 @@
-# Write-up
-
-placeholder
