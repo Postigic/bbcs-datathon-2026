@@ -15,7 +15,6 @@ SERIES = {
     "Non-Resident Population": "non_residents",
 }
 
-
 def clean_population(path=RAW_PATH):
     df = pd.read_csv(path)
 
@@ -51,10 +50,10 @@ def clean_population(path=RAW_PATH):
     df["is_study_period"] = df["year"] >= STUDY_START
     return df
 
-
 if __name__ == "__main__":
     df = clean_population()
     df.to_csv("datasets/processed/population_clean.csv", index=False)
+    
     print("rows:", len(df))
     print("years:", df["year"].min(), "to", df["year"].max())
     print(df[["flag_sum_mismatch", "is_study_period"]].sum())

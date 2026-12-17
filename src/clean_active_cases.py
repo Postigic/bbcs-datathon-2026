@@ -5,7 +5,6 @@ RAW_PATH = "datasets/raw/Activecasesofrentingoutofflat.csv"
 BASE_YEAR = 2021      # index = 100 in this year (same base for every index in the project)
 STUDY_START = 2021    # same period as the approvals file
 
-
 def clean_active_cases(path=RAW_PATH):
     df = pd.read_csv(path)
 
@@ -30,7 +29,6 @@ def clean_active_cases(path=RAW_PATH):
     #5. Flag the rows in the study period (kept, not dropped)
     df["is_study_period"] = df["year"] >= STUDY_START
     return df
-
 
 if __name__ == "__main__":
     df = clean_active_cases()
