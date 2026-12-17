@@ -4,12 +4,12 @@
 
 Install dependencies:
 
-```py
+```bash
 pip install requirements.txt
 ```
 
 Run dashboard:
 
-```py
+```bash
 streamlit run app.py
 ```
