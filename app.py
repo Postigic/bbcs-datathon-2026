@@ -1,16 +1,3 @@
-"""
-HDB Rental Dashboard (Streamlit)
-
-Run from VS Code's terminal:
-    streamlit run app.py
-
-Expects the cleaned CSVs in  ./datasets/processed/  (next to this file):
-    median_rent_approvals_clean.csv
-    rental_approvals_clean.csv
-    active_cases_clean.csv
-    population_clean.csv
-"""
-
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -18,6 +5,7 @@ import matplotlib.ticker as mtick
 import pandas as pd
 import seaborn as sns
 import streamlit as st
+
 
 # --------------------------------------------------------------------------
 # Page setup
