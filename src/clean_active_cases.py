@@ -17,13 +17,13 @@ def clean_active_cases(path=RAW_PATH):
     df["no_active_cases"] = pd.to_numeric(df["no_active_cases"], errors="coerce")
 
     #3. Year column that matches the other files.
-    #    FY2020 is the count as at 31 Mar 2021 (HDB Key Statistics 2021 shows 58,171),
-    #    so the count belongs to the next calendar year.
+    #    FY2020 = count at 31 Mar 2021 (HDB Key Statistics 2021 shows 58,171), so add 1.
     df["year"] = df["financial_year"] + 1
-    df = df.sort_values("year").reset_index(drop=True)
+    df = df.sort_values("year").reset_index(drop=True) 
 
     #4. Year-on-year change and index (BASE_YEAR = 100)
-    df["cases_yoy_pct"] = (df["no_active_cases"].pct_change() * 100).round(1)
+    #   First row has no previous year, so it stays blank.
+    df["cases_yoy_pct"] = (df["no_active_cases"].pct_change() * 100).round(1) 
     base = df.loc[df["year"] == BASE_YEAR, "no_active_cases"].iloc[0]
     df["idx_cases"] = (df["no_active_cases"] / base * 100).round(1)
 

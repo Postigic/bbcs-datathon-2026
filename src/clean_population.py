@@ -19,35 +19,35 @@ SERIES = {
 def clean_population(path=RAW_PATH):
     df = pd.read_csv(path)
 
-    # 1. Text: trim spaces
+    #1. Text: trim spaces
     df["DataSeries"] = df["DataSeries"].str.strip()
 
-    # 2. Keep the series we need, then turn years from columns into rows
+    #2. Keep the series we need, then turn years from columns into rows
     df = df[df["DataSeries"].isin(SERIES)].copy()
     df["DataSeries"] = df["DataSeries"].map(SERIES)
-    df = df.set_index("DataSeries").T
+    df = df.set_index("DataSeries").T   #.T flips the table: one row per year
     df.index.name = "year"
     df = df.reset_index()
     df.columns.name = None
 
-    # 3. Numbers (the raw file mixes text and numbers because older cells hold "na")
+    #3. Numbers (older cells hold "na", so the whole file is read as text)
     df["year"] = pd.to_numeric(df["year"], errors="coerce").astype(int)
     for col in SERIES.values():
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    # 4. Keep the same period as the active cases file
+    #4. Keep the same period as the active cases file
     df = df[df["year"] >= START_YEAR].sort_values("year").reset_index(drop=True)
 
-    # 5. Check: residents + non-residents = total (flagged, not dropped)
+    #5. Check: residents + non-residents = total (flagged, not dropped)
     df["flag_sum_mismatch"] = (df["residents"] + df["non_residents"]) != df["total_population"]
 
-    # 6. Year-on-year change and index (BASE_YEAR = 100)
+    #6. For each series: yoy (% vs last year) and idx (BASE_YEAR = 100)
     base = df[df["year"] == BASE_YEAR].iloc[0]
     for col in ["total_population", "residents", "non_residents"]:
         df[col + "_yoy_pct"] = (df[col].pct_change() * 100).round(1)
         df["idx_" + col] = (df[col] / base[col] * 100).round(1)
 
-    # 7. Flag the rows in the study period (kept, not dropped)
+    #7. Flag the rows in the study period (kept, not dropped)
     df["is_study_period"] = df["year"] >= STUDY_START
     return df
 
